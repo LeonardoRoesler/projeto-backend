@@ -101,3 +101,50 @@ def test_apagar_tarefa_inexistente():
 def test_criar_tarefa_sem_titulo():
     resposta = client.post("/tarefas", json={"descricao": "Sem título"})
     assert resposta.status_code == 422
+
+# Testa se uma tarefa pendente com prazo vencido aparece na lista de atrasadas
+def test_listar_atrasadas():
+    tarefa_criada = client.post("/tarefas", json={
+        "titulo": "Teste",
+        "descricao": "Descrição do Teste",
+        "data_limite": "2020-01-01"
+    })
+    id_tarefa = tarefa_criada.json()["id"]
+    resposta = client.get("/tarefas/atrasadas")
+    assert resposta.status_code == 200
+    assert id_tarefa in [tarefa["id"] for tarefa in resposta.json()]
+    client.delete(f"/tarefas/{id_tarefa}")
+
+
+# Testa se uma tarefa concluída não aparece na lista de atrasadas
+def test_atrasadas_ignora_concluidas():
+    tarefa_criada = client.post("/tarefas", json={
+        "titulo": "Teste",
+        "descricao": "Descrição do Teste",
+        "data_limite": "2020-01-01"
+    })
+    id_tarefa = tarefa_criada.json()["id"]
+    client.put(f"/tarefas/{id_tarefa}", json={
+        "titulo": "Teste",
+        "descricao": "Descrição do Teste",
+        "concluida": True,
+        "prioridade": 1,
+        "data_limite": "2020-01-01"
+    })
+    resposta = client.get("/tarefas/atrasadas")
+    assert id_tarefa not in [tarefa["id"] for tarefa in resposta.json()]
+    client.delete(f"/tarefas/{id_tarefa}")
+
+
+# Testa se a próxima tarefa sugerida é a pendente com o prazo mais próximo
+def test_proxima_tarefa():
+    tarefa_criada = client.post("/tarefas", json={
+        "titulo": "Teste",
+        "descricao": "Descrição do Teste",
+        "data_limite": "1900-01-01"
+    })
+    id_tarefa = tarefa_criada.json()["id"]
+    resposta = client.get("/tarefas/proxima")
+    assert resposta.status_code == 200
+    assert resposta.json()["id"] == id_tarefa
+    client.delete(f"/tarefas/{id_tarefa}")
