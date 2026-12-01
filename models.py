@@ -1,6 +1,7 @@
 from typing import Optional
 from pydantic import BaseModel
 from sqlmodel import SQLModel, Field
+from datetime import date
 
 
 #classes - Banco conexão
@@ -8,12 +9,14 @@ from sqlmodel import SQLModel, Field
 class TarefaCriar(BaseModel):
     titulo: str
     descricao: Optional[str] = None
+    data_limite: Optional[date] = None
 
 class TarefaAtualizar(BaseModel):
     titulo: str
     descricao: Optional[str] = None
     concluida: bool = False
-    prioridade: int = 1 
+    prioridade: int = 1
+    data_limite: Optional[date] = None
 
 
 class Tarefa(SQLModel, table=True):
@@ -22,3 +25,4 @@ class Tarefa(SQLModel, table=True):
     descricao: Optional[str] = None
     concluida: bool = False
     prioridade: int = 1
+    data_limite: Optional[date] = None
