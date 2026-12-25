@@ -44,13 +44,13 @@ O banco de dados (`tarefas.db`) é criado automaticamente na primeira execução
 
 ## Rotas
 
-- `POST /tarefas` cria uma tarefa
-- `GET /tarefas` lista todas as tarefas
-- `GET /tarefas/atrasadas` lista as que passaram do prazo
-- `GET /tarefas/proxima` mostra qual fazer primeiro
-- `GET /tarefas/{id}` busca uma tarefa
-- `PUT /tarefas/{id}` atualiza uma tarefa
-- `DELETE /tarefas/{id}` apaga uma tarefa
+- `POST /tarefas` cria uma tarefa;
+- `GET /tarefas` lista todas as tarefas;
+- `GET /tarefas/atrasadas` lista as que passaram do prazo;
+- `GET /tarefas/proxima` mostra qual fazer primeiro;
+- `GET /tarefas/{id}` busca uma tarefa;
+- `PUT /tarefas/{id}` atualiza uma tarefa;
+- `DELETE /tarefas/{id}` apaga uma tarefa.
 
 ## Testes
 
